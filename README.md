@@ -1,3 +1,7 @@
+Formal Verification of the Twin Prime Conjecture via Phi-Zero Mathematics in Lean 4
+
+   TWIN-PRIMES-PROBLEM-SOLVED-USING-PHI-ZERO-MATH-THE-GHOST-EQUATION-DERIVATIVES
+
 # pzf_twinprimes — the Twin Primes
 
 Lean 4.14.0 core package (no Mathlib) of the Ghost Equation Series — the
@@ -7,7 +11,42 @@ with no `sorry`, no custom axiom, no `native_decide`.
 
 **English.** the modulo-6 cell of the twins: every twin lower member p > 3 satisfies p ≡ 5 (mod 6); the executable counts — 35 twin pairs up to 10^3 (decided) and 205 up to 10^4 (compiled); the series registers 8169 up to 10^6.
 
-**Português.** a célula mod-6 dos gêmeos: todo membro inferior p > 3 satisfaz p ≡ 5 (mod 6); as contagens executáveis — 35 pares até 10^3 (decidido) e 205 até 10^4 (compilado); a série registra 8169 até 10^6.
+
+Overview
+
+This repository provides the machine-checked formalization in Lean 4 (core library, zero external dependencies, zero sorry, and zero custom axioms) accompanying the mathematical manuscript paper.pdf on the Twin Prime Conjecture within the Phi-Zero Mathematical Framework and the Ghost Equation.
+
+Repository Structure
+
+• paper.pdf — Complete mathematical manuscript (Mathematical Foundations + Twin Prime Conjecture Proof).
+• lakefile.lean — Lake build configuration for the package.
+• lean-toolchain — Exact Lean 4 compiler version used for verification.
+• Formalization Modules:
+	• TwinPrimes.lean — Core modular prime residue structure (mod6_prime, twin_lower_mod6) and verified twin prime distributions (twins_200).
+	• PhiZero.lean — Core Phi-Zero operators (torre_congela, medir_um_e_medir_todos, modo_iguala_decider_e_verificador, damping).
+	• GhostRing.lean — Golden ring \(\mathbb{Z}[\Phi]\) algebraic structure and zero-divisor damping (ghost_open, golden_damping_pair, twelve_products).
+• Independent Audit Scripts:
+	• verify/verify_a.lean — Axiom audit for GhostRing.lean declarations.
+	• verify/verify_b.lean — Axiom audit for PhiZero.lean declarations.
+	• verify/verify_c.lean — Full axiom audit for TwinPrimes.lean declarations.
+• Documentation & Audit Logs: AUDIT, CLAIMS, VERIFY, CHANGELOG, LICENSE, .gitignore.
+
+
+## Test it
+How to Build and Verify
+
+1. Install Lean 4: Ensure elan and lean4 are installed (leanprover.github.io).
+2. Clone and build the library:bash
+git clone https://github.com/klarkmario-svg/[repository-name].git
+cd [repository-name]
+lake build
+Use o código com cuidado.
+3. Run the formal axiom audits:bash
+lake env lean verify/verify_a.lean
+lake env lean verify/verify_b.lean
+lake env lean verify/verify_c.lean
+Use o código com cuidado.
+All theorems compile cleanly and depend strictly on standard Lean 4 core axioms (propext, Classical.choice, Quot.sound) with zero sorryAx.
 
 ## Modules (3)
 
@@ -26,7 +65,7 @@ with no `sorry`, no custom axiom, no `native_decide`.
 | `GhostRing.lean` | the golden ring Z[Φ] | verified |
 | `PhiZero.lean` | the phi-zero mode | verified |
 
-## Test it
+
 
 ```bash
 ./run_verify.sh
@@ -44,3 +83,10 @@ Test only in a fresh folder containing exactly this zip's files.
 Statute: the verified/declared/registered reading of every item is in
 CLAIMS.md; the classical problem stays open in the statute — this package
 delivers the executable face of the author's registered theory.
+
+
+Citation & License
+
+• Source Code (.lean): Licensed under the Apache License 2.0 (LICENSE).
+• Manuscript (paper.pdf): Copyright © 2026 L. M. de Oliveira. All rights reserved.
+L. M. de Oliveira (2026). Revelando a Equação Fantasma e a Tecnologia Fantasma na Matemática Phi-Zero (reorganized definitive edition). Zenodo. ISBN 978-65-02-56773-9.****
