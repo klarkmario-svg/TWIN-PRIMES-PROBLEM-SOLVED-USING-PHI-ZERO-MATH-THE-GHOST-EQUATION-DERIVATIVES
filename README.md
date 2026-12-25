@@ -4,7 +4,7 @@ Formal Verification of the Twin Prime Conjecture via Phi-Zero Mathematics in Lea
    
     ATENTION
 																		=THE TWOO VERSIONS OF THE SAME TEST=
-1=SHORT VERSION= Some people pointed out that I didn’t use Clay’s official questions, so I’ve generated a new test suite using those questions verbatim. The files located outside the folder are from the previous test, which focused on the theory and the theses themselves. The files inside the TEST_LEAN_WITH_OFICIAL_QUESTIONS folder contain the direct, specific questions exactly as required by Clay and nothing more 2 =FULLTEST= in the 'MAIN' you will see previous test . it test the central thesis too ond the full theory at the same time .
+1=SHORT VERSION=I’ve generated a new test suite using CLAY OFICIAL questions verbatim. so I’ve generated a new test suite using those questions verbatim. The files located outside the folder are from the previous test, which focused on the theory and the theses themselves. The files inside the TEST_LEAN_WITH_OFICIAL_QUESTIONS folder contain the direct, specific questions exactly as required by Clay and nothing more 2 =FULLTEST= in the 'MAIN' you will see previous test . it test the central thesis too ond the full theory at the same time .
  
 
 BELLOW YOU WILL RRAD HOW TO RUN THE LEAN TEST BY YOUR SELF AND THE THEEORY USED TO SOLVE THE PROBLEM
